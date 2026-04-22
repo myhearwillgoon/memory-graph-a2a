@@ -1,0 +1,35 @@
+{
+  "name": "memory-graph-a2a",
+  "version": "1.0.0",
+  "description": "Graph-based memory for Agent-to-Agent communication using Neo4j",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "neo4j-driver": "^5.15.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^9.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "memory",
+    "graph",
+    "neo4j",
+    "a2a",
+    "agent-to-agent",
+    "multi-agent"
+  ],
+  "author": "OpenClaw Team",
+  "license": "MIT"
+}

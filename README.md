@@ -1,6 +1,6 @@
 # Graph Memory Mapping Skills
 
-> **Graph-Enhanced Memory System** — Neo4j + LanceDB hybrid retrieval for multi-agent collaboration
+> **Graph-Enhanced Memory System** — Neo4j + Graph Memory hybrid retrieval for multi-agent collaboration
 
 **Version**: 1.0.0  
 **Branch**: `feat/graph-memory`  
@@ -61,7 +61,7 @@ Built for **multi-agent collaboration** where agents share a unified graph memor
 ┌─────────────────────────────────────────────────────────────┐
 │              Graph Memory Layer                              │
 │  ┌─────────────────┐  ┌─────────────────┐                  │
-│  │  Neo4j          │  │  LanceDB        │                  │
+│  │  Neo4j          │  │  Graph Memory        │                  │
 │  │  (Knowledge    │  │  (Vector        │                  │
 │  │   Graph)        │  │   Retrieval)    │                  │
 │  └─────────────────┘  └─────────────────┘                  │
@@ -158,7 +158,7 @@ class GraphClient {
   async query(cypher: string, params?: any): Promise<any>;
   async write(node: Node, relationships?: Relationship[]): Promise<void>;
   
-  // LanceDB Operations
+  // Graph Memory Operations
   async search(query: string, topK?: number): Promise<VectorResult[]>;
   async insert(embedding: number[], metadata: any): Promise<void>;
   
@@ -186,9 +186,9 @@ RETURN path LIMIT 10;
 ## 📁 Project Structure
 
 ```
-memory-lancedb-pro-openclaw/
+memory-graph-a2a-openclaw/
 ├── src/
-│   ├── graph-client.ts        # Neo4j + LanceDB SDK
+│   ├── graph-client.ts        # Neo4j + Graph Memory SDK
 │   ├── mapper.ts              # Memory → Graph mapping
 │   ├── retriever.ts           # Graph retrieval engine
 │   ├── fusion.ts              # Vector + Graph fusion
@@ -221,7 +221,7 @@ memory-lancedb-pro-openclaw/
 
 - **Node.js** 18+
 - **Neo4j** 5.0+ (Docker or local)
-- **LanceDB** 0.5+
+- **Graph Memory** 0.5+
 - **OpenClaw** Gateway running
 
 ### Installation
@@ -266,10 +266,10 @@ See `CONFIG_SILRA.md` for China API provider setup (Silra.cn, etc.)
 
 | Task | Status | Notes |
 |------|--------|-------|
-| MGP-001: Fork memory-lancedb-pro | ✅ Complete | Branch: `feat/graph-memory` |
+| MGP-001: Fork memory-graph-a2a | ✅ Complete | Branch: `feat/graph-memory` |
 | MGP-002: Reuse core components | ✅ Complete | embedder, chunker, llm-client |
 | MGP-003: Design Graph Schema | ✅ Complete | Schema documented in README |
-| MGP-004: Implement GraphClient SDK | ✅ Complete | Neo4j + LanceDB wrapper |
+| MGP-004: Implement GraphClient SDK | ✅ Complete | Neo4j + Graph Memory wrapper |
 | MGP-005: Memory → Graph Mapper | ✅ Complete | Data mapping logic |
 | MGP-006: Graph Retriever | ✅ Complete | Query engine |
 | MGP-007: Vector + Graph Fusion | ✅ Complete | Hybrid retrieval |
@@ -419,6 +419,104 @@ MIT
 ## 📱 Contact
 
 <img src="assets/wechat-qrcode.jpeg" width="200" alt="WeChat QR Code" />
+
+---
+
+## 🏗️ Multi-Layer Architecture (NEW)
+
+### Three-Layer Graph Memory System
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Multi-Agent System                        │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐                    │
+│  │ Crawler  │ │ Analyzer │ │ Delivery │                    │
+│  │  Agent   │ │  Agent   │ │  Agent   │                    │
+│  └────┬─────┘ └────┬─────┘ └────┬─────┘                    │
+│       │            │            │                           │
+│       ▼            ▼            ▼                           │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │              Graph Layer Manager                     │   │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐       │   │
+│  │  │ Crawler  │  │ Analyzer │  │ Delivery │       │   │
+│  │  │  Layer   │  │  Layer   │  │  Layer   │       │   │
+│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘       │   │
+│  │       │             │             │              │   │
+│  │       └─────────────┼─────────────┘              │   │
+│  │                     │                            │   │
+│  │              Inter-Graph Mapper                   │   │
+│  │       (Time | Similarity | ID Match)             │   │
+│  │                     │                            │   │
+│  │       CROSS_LAYER_MAPPING                        │   │
+│  │           Relationships                          │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                            │                                 │
+│                            ▼                                 │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │              Neo4j Graph Database                    │   │
+│  └─────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Agent Communication Flow
+
+```
+Crawler Layer          Analyzer Layer         Delivery Layer
+     │                       │                      │
+     │  1. Store Input       │                      │
+     │ ─────────────────────>│                      │
+     │                       │                      │
+     │  2. Auto Discovery    │                      │
+     │  (via Mapping Rules)  │                      │
+     │ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ >│                      │
+     │                       │                      │
+     │                       │  3. Cross-Layer Query │
+     │                       │  (Find Related)      │
+     │<─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│                      │
+     │                       │                      │
+     │                       │  4. Analysis Complete│
+     │                       │ ─────────────────────>│
+     │                       │                      │
+     │                       │                      │  5. Output
+     │                       │                      │
+```
+
+### Key Features
+
+| Feature | Description | Benefit |
+|---------|-------------|---------|
+| **Layer Isolation** | Agents only access authorized layers | Security & data integrity |
+| **Auto Mapping** | Discover relationships automatically | Reduced manual work |
+| **Cross-Layer Query** | Query across all layers with path tracing | Complete context awareness |
+| **Indirect Communication** | No direct agent-to-agent calls | Loose coupling |
+| **Backward Compatible** | Single-layer mode still works | Easy migration |
+
+### Use Cases
+
+#### Use Case 1: Data Pipeline
+```
+Crawler → Analyzer → Delivery
+  Input    Insight    Report
+```
+- **Crawler** collects raw data
+- **Analyzer** processes and extracts insights
+- **Delivery** generates final reports
+- **Graph Mapping** maintains full traceability
+
+#### Use Case 2: Multi-Stage Analysis
+```
+Raw Data → Cleaned → Enriched → Summarized → Actionable
+   │          │         │           │            │
+Crawler    Filter   Enricher   Summarizer   Executor
+```
+- Each stage in its own layer
+- Automatic discovery of relationships
+- Query complete lineage via graph paths
+
+#### Use Case 3: Collaborative Filtering
+- Multiple analyzers work on same crawler input
+- Each analyzer has its own layer
+- Cross-layer queries find all related analyses
 
 ---
 
