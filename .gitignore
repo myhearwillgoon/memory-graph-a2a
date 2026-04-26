@@ -1,7 +1,48 @@
+# Dependencies
 node_modules/
 *.log
 .DS_Store
+
+# Build outputs
 dist/
 build/
 *.tmp
 .cache/
+
+# Environment & secrets
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+
+# Large data directories
+assets/
+references/
+data/
+models/
+
+# Documentation & planning
+*.md
+!SKILL.md
+!README.md
+!docs/api-reference.md
+!docs/*.md
+
+# IDE & OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+temp/
